@@ -12,7 +12,7 @@ window.AT_CONFIG = {
   reportFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfoqNDqwnzv-_Q1ec0a0lCVrxrDpH0_gk4eI5OMxQ7FTa_PKg/viewform?usp=pp_url&entry.1225300096=PLACE_NAME&entry.1143769552=PLACE_REF&entry.1207297080=PLACE_LOCATION",
 
   /* GoatCounter site code (e.g. "accessibletbilisi"). Empty = no stats script at all. */
-  goatcounterCode: "",
+  goatcounterCode: "accessibletbilisi",
 
   /* How long OpenStreetMap results are kept in the browser before asking Overpass again. */
   osmCacheHours: 24
