@@ -29,11 +29,13 @@ jobs:
           python-version: "3.12"
 
       # The script only rewrites a file when its elements changed, and exits 1 if OpenStreetMap
-      # couldn't be reached (then nothing is committed and the run shows as failed; next week retries).
+      # couldn't be reached for one of them. The other file is still saved, the run shows as failed, and
+      # next week retries; the site keeps working with the older copy.
       - name: Refresh snapshots
-        run: python tools/update_osm_snapshot.py
+        run: python tools/update_osm_snapshot.py --minutes 10
 
       - name: Commit if changed
+        if: ${{ !cancelled() }}
         run: |
           if git diff --quiet -- data/osm-snapshot.json data/metro-snapshot.json; then
             echo "OpenStreetMap data unchanged: nothing to commit."

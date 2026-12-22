@@ -14,7 +14,9 @@ nothing new makes no commit.
 Exit code: 0 = done (changed or not), 1 = Overpass failed for every attempt.
 Data © OpenStreetMap contributors, ODbL.
 """
+import argparse
 import json
+import re
 import pathlib
 import sys
 import time
@@ -23,7 +25,8 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BBOX = "41.62,44.66,41.84,44.98"  # keep in step with OSM.BBOX in js/osm.js and BBOX in js/metro.js
-ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+             "https://overpass.private.coffee/api/interpreter"]
 
 PLACES_QUERY = f'[out:json][timeout:90];nwr["wheelchair"~"^(yes|limited|no)$"]({BBOX});out center tags qt;'
 # Keep in step with QUERY in js/metro.js.
@@ -46,23 +49,32 @@ METRO_TAGS = {
 }
 
 
-def fetch(query):
-    last = None
-    for attempt, url in enumerate(ENDPOINTS + ENDPOINTS + ENDPOINTS[:1]):
+def fetch(query, deadline):
+    """Ask the servers in turn, with growing pauses, until one answers or the time is up."""
+    data = urllib.parse.urlencode({"data": query}).encode()
+    attempt = 0
+    while True:
+        url = ENDPOINTS[attempt % len(ENDPOINTS)]
+        print(f"  asking {url} ...")
         try:
-            print(f"  asking {url} ...")
-            data = urllib.parse.urlencode({"data": query}).encode()
             req = urllib.request.Request(url, data=data, headers={"User-Agent": "accessible-tbilisi-snapshot/1.0"})
-            with urllib.request.urlopen(req, timeout=180) as res:
-                raw = json.loads(res.read().decode("utf-8"))
+            with urllib.request.urlopen(req, timeout=120) as res:
+                body = res.read().decode("utf-8", "replace")
+            if not body.lstrip().startswith("{"):   # an overloaded server sends an error page with status 200
+                text = " ".join(re.sub(r"<[^>]+>", " ", body).split())
+                raise ValueError("error page: " + text[-200:])
+            raw = json.loads(body)
             if not isinstance(raw.get("elements"), list) or not raw["elements"]:
                 raise ValueError(raw.get("remark") or "no elements")
             return raw
         except Exception as e:  # noqa: BLE001 - report and try the next server
-            last = e
             print(f"    failed: {e}")
-            time.sleep(10 * (attempt + 1))
-    raise RuntimeError(f"all Overpass attempts failed: {last}")
+            attempt += 1
+            # A quick round through all servers, then longer pauses.
+            pause = 5 if attempt % len(ENDPOINTS) else min(120, 20 * attempt)
+            if time.monotonic() + pause > deadline:
+                raise RuntimeError(f"no OpenStreetMap server answered in time; last error: {e}") from e
+            time.sleep(pause)
 
 
 def slim(el, keep):
@@ -105,11 +117,14 @@ def save(path, raw, keep):
 
 def main():
     sys.stdout.reconfigure(line_buffering=True)
+    parser = argparse.ArgumentParser(description="Refresh the OpenStreetMap snapshots in data/.")
+    parser.add_argument("--minutes", type=float, default=2, help="how long to keep trying for each file (default 2)")
+    limit = parser.parse_args().minutes * 60
     ok = True
     for name, query, keep in (("osm-snapshot.json", PLACES_QUERY, PLACE_TAGS), ("metro-snapshot.json", METRO_QUERY, METRO_TAGS)):
         print(name)
         try:
-            save(ROOT / "data" / name, fetch(query), keep)
+            save(ROOT / "data" / name, fetch(query, time.monotonic() + limit), keep)
         except RuntimeError as e:
             print(f"  {e}")
             ok = False
