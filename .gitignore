@@ -1,0 +1,4 @@
+.claude/
+*.json.bak
+__pycache__/
+*.csv

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ხელმისაწვდომი თბილისი</title>
+  <meta name="description" content="თბილისის ადგილები, სადაც შესვლა შეიძლება ეტლით — უფასო რუკა. Wheelchair-accessible places in Tbilisi: a free map you can help improve.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://kinovations.github.io/accessible-tbilisi/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Accessible Tbilisi">
+  <meta property="og:title" content="ხელმისაწვდომი თბილისი · Accessible Tbilisi">
+  <meta property="og:description" content="თბილისის ადგილები, სადაც შესვლა შეიძლება ეტლით — უფასო რუკა. Wheelchair-accessible places in Tbilisi: a free map you can help improve.">
+  <meta property="og:url" content="https://kinovations.github.io/accessible-tbilisi/">
+  <meta property="og:image" content="https://kinovations.github.io/accessible-tbilisi/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ხელმისაწვდომი თბილისი — ხელმისაწვდომობის რუკა · Accessible Tbilisi — wheelchair access map">
+  <meta property="og:locale" content="ka_GE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ხელმისაწვდომი თბილისი · Accessible Tbilisi">
+  <meta name="twitter:description" content="თბილისის ადგილები, სადაც შესვლა შეიძლება ეტლით — უფასო რუკა. Wheelchair-accessible places in Tbilisi: a free map you can help improve.">
+  <meta name="twitter:image" content="https://kinovations.github.io/accessible-tbilisi/og-image.png">
+  <meta name="twitter:image:alt" content="ხელმისაწვდომი თბილისი — ხელმისაწვდომობის რუკა · Accessible Tbilisi — wheelchair access map">
+
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+        integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipToContent">გადასვლა მთავარ შიგთავსზე</a>
+
+  <header class="site-header">
+    <a class="brand" href="./">
+      <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-wheelchair"/></svg>
+      <span>
+        <span class="brand__title" data-i18n="siteTitle">ხელმისაწვდომი თბილისი</span>
+        <span class="brand__tagline" data-i18n="siteTagline">სად შეიძლება შესვლა ეტლით</span>
+      </span>
+    </a>
+    <nav class="header-nav" data-i18n-aria="mainNav" aria-label="მთავარი მენიუ">
+      <a class="btn btn--report" id="report-link" href="#" target="_blank" rel="noopener" hidden>
+        <svg class="btn__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-plus"/></svg>
+        <span class="label-long" data-i18n="reportPlace">ადგილის დამატება</span><span class="label-short" data-i18n="reportPlaceShort">დამატება</span>
+        <span class="visually-hidden" data-i18n="opensNewTab"></span>
+      </a>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu" data-i18n-aria="menu" aria-label="მენიუ">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"/></svg>
+      </button>
+      <ul class="site-menu" id="site-menu">
+        <li><a href="./" data-i18n="navMap">რუკა</a></li>
+        <li><a href="metro.html" data-i18n="navMetro">მეტრო</a></li>
+        <li><a href="checklist.html" data-i18n="navChecklist">მოხალისის სია</a></li>
+        <li><a href="about.html" data-i18n="about">შესახებ</a></li>
+      </ul>
+      <div class="lang" role="group" data-i18n-aria="language" aria-label="ენა">
+        <button type="button" class="lang__btn" data-set-lang="ka" lang="ka" aria-label="ქართული" aria-pressed="true">ქართ</button>
+        <button type="button" class="lang__btn" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">ENG</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="toolbar" role="search" data-i18n-aria="toolbarLabel" aria-label="ძებნა და ფილტრები">
+    <div class="search" id="search">
+      <label class="visually-hidden" for="search-input" data-i18n="search">ადგილის ძებნა</label>
+      <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-search"/></svg>
+      <input id="search-input" type="search" autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"
+             data-i18n-placeholder="searchPlaceholder" placeholder="მაგ. მეტრო, კაფე…">
+      <button type="button" class="search__clear" id="search-clear" hidden data-i18n-aria="searchClear" aria-label="ძებნის გასუფთავება">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-x"/></svg>
+      </button>
+      <div class="search__popup" id="search-popup" hidden>
+        <ul class="search__results" id="search-results" role="listbox" data-i18n-aria="search" aria-label="ადგილის ძებნა"></ul>
+        <p class="search__note" id="search-note"></p>
+      </div>
+      <p class="visually-hidden" id="search-live" role="status"></p>
+    </div>
+
+    <div class="toolbar__row">
+      <button type="button" class="btn btn--tool" id="filters-toggle" aria-expanded="false" aria-controls="filters">
+        <svg class="btn__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-filter"/></svg>
+        <span id="filters-label" data-i18n="filters">ფილტრები</span>
+      </button>
+      <button type="button" class="btn btn--tool" id="legend-toggle" aria-expanded="false" aria-controls="legend">
+        <svg class="btn__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-info"/></svg>
+        <span data-i18n="legendShort">ნიშნები</span>
+      </button>
+      <!-- One toggle: shows the view you can switch TO (List while on the map, Map while on the list). -->
+      <button type="button" class="btn btn--tool" id="view-toggle">
+        <svg class="btn__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use id="view-toggle-icon" href="icons/sprite.svg#i-list"/></svg>
+        <span id="view-toggle-label" data-i18n="viewList">სია</span>
+      </button>
+    </div>
+
+    <form class="filters" id="filters" hidden>
+      <div class="field">
+        <label for="f-category" data-i18n="category">კატეგორია</label>
+        <select id="f-category"></select>
+      </div>
+      <label class="check"><input type="checkbox" id="f-stepfree"><span data-i18n="stepFreeOnly">მხოლოდ საფეხურის გარეშე შესასვლელი</span></label>
+      <label class="check"><input type="checkbox" id="f-toilet"><span data-i18n="hasToilet">აქვს ხელმისაწვდომი საპირფარეშო</span></label>
+      <label class="check"><input type="checkbox" id="f-elevator"><span data-i18n="hasElevator">აქვს ლიფტი</span></label>
+      <label class="check"><input type="checkbox" id="f-verified"><span data-i18n="verifiedOnly">მხოლოდ მოხალისეების მიერ შემოწმებული</span></label>
+      <p class="filters__note" data-i18n="filterNote"></p>
+      <div class="filter-empty" id="filter-empty" hidden></div>
+      <button type="reset" class="btn btn--ghost" id="filters-reset" data-i18n="resetFilters">ფილტრების გასუფთავება</button>
+    </form>
+
+    <section class="legend" id="legend" hidden tabindex="0" aria-labelledby="legend-title">
+      <h2 class="visually-hidden" id="legend-title" data-i18n="legend">პირობითი ნიშნები</h2>
+      <ul class="legend__list" id="legend-list"></ul>
+    </section>
+
+    <!-- Stats from data/places.json: a one-line summary that opens the full numbers. -->
+    <button type="button" class="stats-line" id="stats-toggle" aria-expanded="false" aria-controls="stats" hidden>
+      <svg class="btn__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-chart"/></svg>
+      <span id="stats-summary"></span>
+    </button>
+    <section class="legend stats" id="stats" hidden aria-labelledby="stats-title">
+      <h2 class="stats__title" id="stats-title" data-i18n="statsTitle">სტატისტიკა</h2>
+      <div id="stats-body"></div>
+    </section>
+  </div>
+
+  <main id="main" class="main" tabindex="-1">
+    <h1 class="visually-hidden" data-i18n="siteTitle">ხელმისაწვდომი თბილისი</h1>
+    <div class="cta" id="cta">
+      <a class="cta__link" href="checklist.html">
+        <svg class="btn__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-wheelchair"/></svg>
+        <span data-i18n="ctaTitle">შეავსეთ თბილისის რუკა: შეამოწმეთ ადგილი ახლომახლო</span><span aria-hidden="true">→</span>
+      </a>
+      <button type="button" class="cta__close" id="cta-close" data-i18n-aria="ctaClose" aria-label="შეტყობინების დამალვა">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-x"/></svg>
+      </button>
+    </div>
+    <div class="stage">
+      <div class="empty-note" id="empty-note" hidden></div>
+      <div id="map" class="map" role="region" data-i18n-aria="mapLabel" aria-label="რუკა"></div>
+
+      <section class="list-view" id="list-view" hidden aria-labelledby="list-title">
+        <h2 class="list-view__title" id="list-title" data-i18n="listHeading">ადგილები რუკის ხილულ ნაწილში</h2>
+        <p class="list-view__count" id="list-count"></p>
+        <ul class="place-list" id="place-list"></ul>
+        <button type="button" class="btn btn--ghost" id="list-more" hidden data-i18n="listShowMore">მეტის ჩვენება</button>
+      </section>
+    </div>
+
+    <div class="status-bar">
+      <p class="status-bar__text" id="data-status" role="status" aria-live="polite"></p>
+      <button type="button" class="btn btn--small" id="osm-retry" hidden data-i18n="osmRetry">ხელახლა ცდა</button>
+    </div>
+
+    <aside class="panel" id="panel" hidden aria-labelledby="panel-title" tabindex="-1">
+      <div class="panel__head">
+        <h2 class="panel__title" id="panel-title"></h2>
+        <button type="button" class="icon-btn" id="panel-close" data-i18n-aria="close" aria-label="დახურვა">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-x"/></svg>
+        </button>
+      </div>
+      <div class="panel__body" id="panel-body"></div>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"
+          integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/sw-register.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/osm.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

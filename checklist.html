@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>მოხალისის სახელმძღვანელო — ხელმისაწვდომი თბილისი</title>
+  <meta name="description" content="როგორ შევამოწმოთ ადგილი: რა გავზომოთ და რომელი ფოტოები გადავიღოთ. How to check a place: what to measure and which photos to take.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://kinovations.github.io/accessible-tbilisi/checklist.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Accessible Tbilisi">
+  <meta property="og:title" content="მოხალისის სახელმძღვანელო · Volunteer checklist">
+  <meta property="og:description" content="როგორ შევამოწმოთ ადგილი: რა გავზომოთ და რომელი ფოტოები გადავიღოთ. How to check a place: what to measure and which photos to take.">
+  <meta property="og:url" content="https://kinovations.github.io/accessible-tbilisi/checklist.html">
+  <meta property="og:image" content="https://kinovations.github.io/accessible-tbilisi/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ხელმისაწვდომი თბილისი — ხელმისაწვდომობის რუკა · Accessible Tbilisi — wheelchair access map">
+  <meta property="og:locale" content="ka_GE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="მოხალისის სახელმძღვანელო · Volunteer checklist">
+  <meta name="twitter:description" content="როგორ შევამოწმოთ ადგილი: რა გავზომოთ და რომელი ფოტოები გადავიღოთ. How to check a place: what to measure and which photos to take.">
+  <meta name="twitter:image" content="https://kinovations.github.io/accessible-tbilisi/og-image.png">
+  <meta name="twitter:image:alt" content="ხელმისაწვდომი თბილისი — ხელმისაწვდომობის რუკა · Accessible Tbilisi — wheelchair access map">
+
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page" data-title-key="navChecklist">
+  <a class="skip-link" href="#main" data-i18n="skipToContent">გადასვლა მთავარ შიგთავსზე</a>
+  <header class="site-header page-header">
+    <a class="brand" href="./">
+      <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-wheelchair"/></svg>
+      <span>
+        <span class="brand__title" data-i18n="siteTitle">ხელმისაწვდომი თბილისი</span>
+        <span class="brand__tagline" data-i18n="siteTagline">სად შეიძლება შესვლა ეტლით</span>
+      </span>
+    </a>
+    <nav class="header-nav" data-i18n-aria="mainNav" aria-label="მთავარი მენიუ">
+      <a class="btn btn--report" id="report-link" href="#" target="_blank" rel="noopener" hidden>
+        <svg class="btn__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-plus"/></svg>
+        <span class="label-long" data-i18n="reportPlace">ადგილის დამატება</span><span class="label-short" data-i18n="reportPlaceShort">დამატება</span>
+        <span class="visually-hidden" data-i18n="opensNewTab"></span>
+      </a>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu" data-i18n-aria="menu" aria-label="მენიუ">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"/></svg>
+      </button>
+      <ul class="site-menu" id="site-menu">
+        <li><a href="./" data-i18n="navMap">რუკა</a></li>
+        <li><a href="metro.html" data-i18n="navMetro">მეტრო</a></li>
+        <li><a href="checklist.html" data-i18n="navChecklist">მოხალისის სია</a></li>
+        <li><a href="about.html" data-i18n="about">შესახებ</a></li>
+      </ul>
+      <div class="lang" role="group" data-i18n-aria="language" aria-label="ენა">
+        <button type="button" class="lang__btn" data-set-lang="ka" lang="ka" aria-label="ქართული" aria-pressed="true">ქართ</button>
+        <button type="button" class="lang__btn" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">ENG</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="content checklist" tabindex="-1">
+    <div class="checklist__top">
+      <h1 data-i18n="chk_title">მოხალისის სახელმძღვანელო</h1>
+      <button type="button" class="btn no-print" id="print-btn">
+        <svg class="btn__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-print"/></svg>
+        <span data-i18n="chk_print">დაბეჭდვა</span>
+      </button>
+    </div>
+    <p data-i18n="chk_intro"></p>
+    <p class="checklist__bring" data-i18n-html="chk_bring"></p>
+    <p class="print-only checklist__place"><span data-i18n="chk_placeLine"></span> ______________________________ &nbsp; <span data-i18n="chk_dateLine"></span> __________</p>
+
+    <ol class="checks">
+      <li class="check-step">
+        <h2 data-i18n="chk_1_t"></h2>
+        <p data-i18n-html="chk_1_how"></p>
+        <p class="pass"><strong data-i18n="chk_passLabel"></strong> <span data-i18n-html="chk_1_pass"></span></p>
+        <p class="fail"><strong data-i18n="chk_failLabel"></strong> <span data-i18n-html="chk_1_fail"></span></p>
+        <p class="write-in"><span data-i18n="chk_measured"></span> ________ <span data-i18n="chk_cm"></span></p>
+      </li>
+      <li class="check-step">
+        <h2 data-i18n="chk_2_t"></h2>
+        <p data-i18n-html="chk_2_how"></p>
+        <p class="pass"><strong data-i18n="chk_passLabel"></strong> <span data-i18n-html="chk_2_pass"></span></p>
+        <p class="fail"><strong data-i18n="chk_failLabel"></strong> <span data-i18n-html="chk_2_fail"></span></p>
+        <p class="write-in"><span data-i18n="chk_rampLine"></span></p>
+      </li>
+      <li class="check-step">
+        <h2 data-i18n="chk_3_t"></h2>
+        <p data-i18n-html="chk_3_how"></p>
+        <p class="pass"><strong data-i18n="chk_passLabel"></strong> <span data-i18n-html="chk_3_pass"></span></p>
+        <p class="fail"><strong data-i18n="chk_failLabel"></strong> <span data-i18n-html="chk_3_fail"></span></p>
+        <p class="write-in"><span data-i18n="chk_measured"></span> ________ <span data-i18n="chk_cm"></span></p>
+      </li>
+      <li class="check-step">
+        <h2 data-i18n="chk_4_t"></h2>
+        <p data-i18n-html="chk_4_how"></p>
+        <p class="pass"><strong data-i18n="chk_passLabel"></strong> <span data-i18n-html="chk_4_pass"></span></p>
+        <p class="fail"><strong data-i18n="chk_failLabel"></strong> <span data-i18n-html="chk_4_fail"></span></p>
+        <p class="write-in"><span data-i18n="chk_elevLine"></span></p>
+      </li>
+      <li class="check-step">
+        <h2 data-i18n="chk_5_t"></h2>
+        <p data-i18n-html="chk_5_how"></p>
+        <p class="pass"><strong data-i18n="chk_passLabel"></strong> <span data-i18n-html="chk_5_pass"></span></p>
+        <p class="fail"><strong data-i18n="chk_failLabel"></strong> <span data-i18n-html="chk_5_fail"></span></p>
+        <p class="write-in"><span data-i18n="chk_toiletLine"></span></p>
+      </li>
+      <li class="check-step">
+        <h2 data-i18n="chk_6_t"></h2>
+        <p data-i18n-html="chk_6_how"></p>
+        <p data-i18n-html="chk_6_pass"></p>
+        <p class="write-in"><span data-i18n="chk_photoLine"></span></p>
+      </li>
+      <li class="check-step">
+        <h2 data-i18n="chk_7_t"></h2>
+        <p data-i18n-html="chk_7_how"></p>
+        <p class="no-print" id="form-link-wrap"></p>
+      </li>
+    </ol>
+
+    <section class="checklist__std">
+      <h2 data-i18n="chk_stdTitle"></h2>
+      <p data-i18n-html="chk_std"></p>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/sw-register.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    (() => {
+      const render = () => {
+        I18N.apply();
+        const url = SITE.reportUrl(null);
+        document.getElementById("form-link-wrap").innerHTML = url
+          ? `<a class="link-btn" href="${SITE.esc(url)}" target="_blank" rel="noopener">${SITE.esc(I18N.t("reportPlace"))}<span class="visually-hidden"> ${SITE.esc(I18N.t("opensNewTab"))}</span></a>`
+          : "";
+      };
+      I18N.onChange(render);
+      render();
+      SITE.initHeader();
+      document.getElementById("print-btn").addEventListener("click", () => window.print());
+    })();
+  </script>
+</body>
+</html>

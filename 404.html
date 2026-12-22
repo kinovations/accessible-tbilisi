@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>გვერდი ვერ მოიძებნა · Page not found — ხელმისაწვდომი თბილისი</title>
+<style>
+  body { margin: 0; padding: 3rem 1rem; font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Georgian", sans-serif;
+         background: #fff; color: #111827; text-align: center; line-height: 1.6; }
+  h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+  a { display: inline-block; margin-top: 1rem; padding: .7rem 1.2rem; border-radius: 10px;
+      background: #1d4ed8; color: #fff; font-weight: 700; text-decoration: none; }
+  a:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+</style>
+</head>
+<body>
+  <main>
+    <h1>გვერდი ვერ მოიძებნა<br><span lang="en">Page not found</span></h1>
+    <a id="home" href="/accessible-tbilisi/">რუკაზე დაბრუნება · <span lang="en">Back to the map</span></a>
+  </main>
+  <script>
+    // GitHub Pages serves this page for any missing address, so the link can't be relative.
+    // "/REPO/" on github.io, "/" elsewhere (local preview, own domain).
+    (function () {
+      var first = location.pathname.split("/")[1];
+      document.getElementById("home").href = /\.github\.io$/.test(location.hostname) && first ? "/" + first + "/" : "/";
+    })();
+  </script>
+</body>
+</html>

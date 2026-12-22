@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>მეტროს ხელმისაწვდომობა — ხელმისაწვდომი თბილისი</title>
+  <meta name="description" content="თბილისის მეტროს ყველა სადგური: სად შეიძლება შესვლა ეტლით. Every Tbilisi metro station: where you can get in by wheelchair.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://kinovations.github.io/accessible-tbilisi/metro.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Accessible Tbilisi">
+  <meta property="og:title" content="მეტროს ხელმისაწვდომობა · Tbilisi metro accessibility">
+  <meta property="og:description" content="თბილისის მეტროს ყველა სადგური: სად შეიძლება შესვლა ეტლით. Every Tbilisi metro station: where you can get in by wheelchair.">
+  <meta property="og:url" content="https://kinovations.github.io/accessible-tbilisi/metro.html">
+  <meta property="og:image" content="https://kinovations.github.io/accessible-tbilisi/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ხელმისაწვდომი თბილისი — ხელმისაწვდომობის რუკა · Accessible Tbilisi — wheelchair access map">
+  <meta property="og:locale" content="ka_GE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="მეტროს ხელმისაწვდომობა · Tbilisi metro accessibility">
+  <meta name="twitter:description" content="თბილისის მეტროს ყველა სადგური: სად შეიძლება შესვლა ეტლით. Every Tbilisi metro station: where you can get in by wheelchair.">
+  <meta name="twitter:image" content="https://kinovations.github.io/accessible-tbilisi/og-image.png">
+  <meta name="twitter:image:alt" content="ხელმისაწვდომი თბილისი — ხელმისაწვდომობის რუკა · Accessible Tbilisi — wheelchair access map">
+
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page" data-title-key="navMetro">
+  <a class="skip-link" href="#main" data-i18n="skipToContent">გადასვლა მთავარ შიგთავსზე</a>
+  <header class="site-header page-header">
+    <a class="brand" href="./">
+      <svg class="brand__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-wheelchair"/></svg>
+      <span>
+        <span class="brand__title" data-i18n="siteTitle">ხელმისაწვდომი თბილისი</span>
+        <span class="brand__tagline" data-i18n="siteTagline">სად შეიძლება შესვლა ეტლით</span>
+      </span>
+    </a>
+    <nav class="header-nav" data-i18n-aria="mainNav" aria-label="მთავარი მენიუ">
+      <a class="btn btn--report" id="report-link" href="#" target="_blank" rel="noopener" hidden>
+        <svg class="btn__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-plus"/></svg>
+        <span class="label-long" data-i18n="reportPlace">ადგილის დამატება</span><span class="label-short" data-i18n="reportPlaceShort">დამატება</span>
+        <span class="visually-hidden" data-i18n="opensNewTab"></span>
+      </a>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu" data-i18n-aria="menu" aria-label="მენიუ">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-menu"/></svg>
+      </button>
+      <ul class="site-menu" id="site-menu">
+        <li><a href="./" data-i18n="navMap">რუკა</a></li>
+        <li><a href="metro.html" data-i18n="navMetro">მეტრო</a></li>
+        <li><a href="checklist.html" data-i18n="navChecklist">მოხალისის სია</a></li>
+        <li><a href="about.html" data-i18n="about">შესახებ</a></li>
+      </ul>
+      <div class="lang" role="group" data-i18n-aria="language" aria-label="ენა">
+        <button type="button" class="lang__btn" data-set-lang="ka" lang="ka" aria-label="ქართული" aria-pressed="true">ქართ</button>
+        <button type="button" class="lang__btn" data-set-lang="en" lang="en" aria-label="English" aria-pressed="false">ENG</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="content content--wide" tabindex="-1">
+    <h1 data-i18n="navMetro">მეტროს ხელმისაწვდომობა</h1>
+    <p data-i18n="metroIntro"></p>
+    <div class="metro-summary" id="metro-summary"></div>
+    <p class="metro-status"><span id="metro-status" role="status" aria-live="polite"></span>
+      <button type="button" class="btn btn--small" id="metro-retry" hidden data-i18n="osmRetry">ხელახლა ცდა</button></p>
+    <div id="metro-lines"></div>
+    <p class="metro-foot" data-i18n="metroFoot"></p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/sw-register.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/metro.js"></script>
+</body>
+</html>

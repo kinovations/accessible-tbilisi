@@ -1,0 +1,46 @@
+# Refreshes data/osm-snapshot.json and data/metro-snapshot.json from OpenStreetMap once a week
+# and commits them only when the data really changed. Free: runs on GitHub's standard runners.
+#
+# It does nothing until this folder is pushed to GitHub. After publishing you can also run it by hand:
+# repo > Actions > "Update OSM snapshot" > Run workflow. To pause it: Actions > the workflow > "..." > Disable.
+name: Update OSM snapshot
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 03:17 UTC (07:17 in Tbilisi)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: osm-snapshot
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The script only rewrites a file when its elements changed, and exits 1 if OpenStreetMap
+      # couldn't be reached (then nothing is committed and the run shows as failed; next week retries).
+      - name: Refresh snapshots
+        run: python tools/update_osm_snapshot.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/osm-snapshot.json data/metro-snapshot.json; then
+            echo "OpenStreetMap data unchanged: nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/osm-snapshot.json data/metro-snapshot.json
+          git commit -m "Update OpenStreetMap snapshot"
+          git push
